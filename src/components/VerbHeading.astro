@@ -1,0 +1,9 @@
+---
+// Section heading of the verb chain: imperative verb (display) + fact line, one <h2>.
+interface Props { id: string; verb: string; fact: string; class?: string; }
+const { id, verb, fact, class: cls } = Astro.props;
+---
+<h2 class:list={["verb-h", cls]} id={id} data-reveal>
+  <span class="verb-h__verb">{verb}</span>
+  <span class="verb-h__fact">{fact}</span>
+</h2>

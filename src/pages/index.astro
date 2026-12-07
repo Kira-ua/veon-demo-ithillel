@@ -1,0 +1,308 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import CallStatus from "../components/CallStatus.astro";
+import PhoneIcon from "../components/PhoneIcon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import VerbHeading from "../components/VerbHeading.astro";
+import Logo from "../components/Logo.astro";
+import { PHONE, TEL, EMAIL, MAILTO, MAILTO_TEAM, TELEGRAM, SOCIALS, DIRECTIONS, SPRINTS, TIMELINE, REVIEWS, AWARDS } from "../data/site";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Комп'ютерна школа Hillel",
+  legalName: "ТОВ «Едмейк»",
+  foundingDate: "2012-11",
+  telephone: "+380731002341",
+  email: EMAIL,
+  address: { "@type": "PostalAddress", streetAddress: "вул. М. Гришка, 3-А", postalCode: "02072", addressLocality: "Київ", addressCountry: "UA" },
+  sameAs: SOCIALS.map((s) => s.href),
+};
+
+const title = "Онлайн-курси IT-професій у живих групах — школа Hillel";
+const description = "Програмування, тестування, дизайн, маркетинг: заняття наживо в групах до 20 осіб, оплата частинами, повернення 100% за 21 день.";
+---
+<Base lang="uk" title={title} description={description} mainRec="R-006,R-017,R-021,R-022,R-023,G-R008,S-R015">
+  <Header slot="header" />
+
+  <section id="start" class="hero" data-rec="R-001,R-002,R-003,R-024" aria-labelledby="h1">
+    <div class="container hero__in">
+      <h1 id="h1" class="hero__h1" data-rec="SEO-R001"><span>Онлайн-курси IT-професій</span> <span>у живих групах</span> <span>до 20 осіб</span></h1>
+
+      <div class="hero__row">
+        <div class="hero__copy">
+          <p class="hero__lead">Програмування, тестування, менеджмент, дизайн, маркетинг, ШІ та ще 4 напрями. Заняття наживо з викладачем, запис лишається у вас.</p>
+          <ul class="hero__facts" data-rec="R-003">
+            <li>з 2012 року</li>
+            <li>трансляція + запис</li>
+            <li>група до 20 осіб</li>
+            <li>повернення 100% протягом 21 дня</li>
+          </ul>
+        </div>
+
+        <div class="console" data-rec="R-001,R-014">
+          <a class="btn btn--primary btn--lg btn--block" href={TEL}><PhoneIcon /> Безкоштовна консультація</a>
+          <p class="console__num"><a href={TEL}>{PHONE}</a></p>
+          <CallStatus hours />
+          <div class="console__alt">
+            <a class="btn btn--ghost" href="#napriamy">Обрати напрям</a>
+            <a class="link" href="#bezkoshtovno">Не знаю, з чого почати</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Напрями: index instead of cards -->
+  <section id="napriamy" class="section section--index" data-rec="R-004" aria-labelledby="h-napriamy">
+    <div class="container split">
+      <div class="split__head">
+        <VerbHeading id="h-napriamy" verb="Обери" fact="один із 10 напрямів" />
+        <p class="split__note">48 курсів за даними школи. Кожен напрям розкривається тут же.</p>
+      </div>
+      <div class="split__body">
+        <ol class="dirs">
+          {DIRECTIONS.map((d, i) => (
+            <li class="dirs__item">
+              <h3 class="dirs__h">
+                <button class="dirs__btn" type="button" data-acc aria-expanded="true" aria-controls={`dir-${i + 1}`}>
+                  <span class="dirs__num">{pad(i + 1)}</span>
+                  <span class="dirs__name">{d.name}</span>
+                  <span class="dirs__short">{d.short}</span>
+                  <span class="dirs__arrow" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="dirs__panel" id={`dir-${i + 1}`}>
+                <p>{d.text}</p>
+                <div class="dirs__actions">
+                  <a class="btn btn--primary btn--sm" href={TEL}>Запитати про напрям</a>
+                  <a class="link" href="#oplata">Як оплатити</a>
+                  <FutureLink>Програма курсу</FutureLink>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="pair">
+          <article class="pair__item pair__item--wide">
+            <h3 class="pair__h">Для підлітків 12–17 років</h3>
+            <p>Курси програмування та дизайну для дітей від 12 до 17 років.</p>
+            <div class="pair__actions">
+              <a class="btn btn--primary btn--sm" href={TEL}>Запитати про курс</a>
+              <p class="inline-links"><a class="link" href="#navchannia">Як проходить навчання</a> <FutureLink>Програми для підлітків</FutureLink></p>
+            </div>
+          </article>
+          <article class="pair__item">
+            <h3 class="pair__h">Бізнес-навчання</h3>
+            <p>Для власників бізнесу та співробітників: Power BI і Microsoft Excel, no-code розробка, ШІ в роботі, кар'єрний інтенсив.</p>
+            <div class="pair__actions">
+              <p class="inline-links"><a class="link" href={MAILTO_TEAM}>Написати для команди</a> <FutureLink>Для бізнесу</FutureLink></p>
+            </div>
+          </article>
+        </div>
+        <p class="more-line"><FutureLink>Усі 48 курсів</FutureLink></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Безкоштовний старт -->
+  <section id="bezkoshtovno" class="section" data-rec="R-004" aria-labelledby="h-bezkoshtovno">
+    <div class="container split">
+      <div class="split__head">
+        <VerbHeading id="h-bezkoshtovno" verb="Спробуй" fact="безкоштовно, перш ніж платити" />
+      </div>
+      <div class="split__body free">
+        <div class="free__sprints" data-rec="R-009">
+          <h3 class="block-h">Спринти IT-професій</h3>
+          <p class="muted">Безкоштовні спринти з десяти IT-професій.</p>
+          <ul class="sprints">
+            {SPRINTS.map((s) => <li>{s}</li>)}
+          </ul>
+          <FutureLink>Розклад спринтів</FutureLink>
+        </div>
+        <ul class="free__list">
+          <li>
+            <h3 class="block-h">HILLEL MAX</h3>
+            <p class="muted">Відеокурси в записі, частина з них безкоштовні.</p>
+            <FutureLink>Відеокурси HILLEL MAX</FutureLink>
+          </li>
+          <li>
+            <h3 class="block-h">Профорієнтаційний тест</h3>
+            <p class="muted">Допоможе обрати напрям, якщо ви ще вагаєтесь.</p>
+            <FutureLink>Пройти тест</FutureLink>
+          </li>
+          <li>
+            <h3 class="block-h">Консультація</h3>
+            <p class="muted">Безкоштовно, телефоном: допоможемо обрати курс.</p>
+            <a class="link" href={TEL}>{PHONE}</a>
+            <CallStatus />
+          </li>
+        </ul>
+        <p class="free__tg" data-rec="R-012,S-R016">
+          <span class="muted">Анонси безкоштовних подій</span>
+          <a class="link" href={TELEGRAM} target="_blank" rel="noopener">Telegram-канал школи</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Як навчаємось -->
+  <section id="navchannia" class="section learn" aria-labelledby="h-navchannia">
+    <div class="container">
+      <VerbHeading id="h-navchannia" verb="Вчись" fact="наживо, з викладачем" class="learn__h" />
+      <div class="learn__grid">
+        <p class="learn__big" aria-hidden="true">20</p>
+        <p class="learn__cap">осіб у групі максимум: заняття наживо, з викладачем, який перевіряє ваші завдання.</p>
+        <ol class="steps">
+          <li><span class="steps__n">1</span><div><h3>Трансляція</h3><p>Заняття наживо з викладачем, онлайн.</p></div></li>
+          <li><span class="steps__n">2</span><div><h3>Запис у кабінеті</h3><p>Відео заняття лишається в особистому кабінеті і в застосунку Hillel LMS.</p></div></li>
+          <li><span class="steps__n">3</span><div><h3>Домашнє завдання</h3><p>Викладач перевіряє кожну роботу.</p></div></li>
+          <li><span class="steps__n">4</span><div><h3>Розбір помилок</h3><p>Коментарі викладача до домашнього завдання.</p></div></li>
+        </ol>
+        <div class="learn__after" data-rec="R-011,R-015">
+          <p><strong>Після курсу:</strong> майстер-класи зі складання резюме та пошуку роботи.</p>
+          <p class="inline-links"><FutureLink>Викладачі</FutureLink> <FutureLink>Працевлаштування</FutureLink></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Оплата і гарантія: green field -->
+  <section id="oplata" class="band band--green pay" data-rec="R-007,G-R002" aria-labelledby="h-oplata">
+    <div class="container">
+      <VerbHeading id="h-oplata" verb="Плати" fact="частинами або зі знижкою 10%" class="pay__h" />
+      <div class="pay__grid">
+        <table class="terms">
+          <caption class="visually-hidden">Умови оплати за договором оферти</caption>
+          <tbody>
+            <tr><th scope="row">Курс до 28 занять</th><td>2 платежі</td></tr>
+            <tr><th scope="row">Курс від 28 занять</th><td>3 платежі</td></tr>
+            <tr><th scope="row">Курс від 45 занять</th><td>4 платежі</td></tr>
+            <tr><th scope="row">Повна оплата одразу</th><td>−10%</td></tr>
+            <tr><th scope="row">Банківська розстрочка</th><td class="is-text">доступна</td></tr>
+          </tbody>
+        </table>
+        <div class="refund">
+          <p class="refund__big">100%</p>
+          <p class="refund__text">повернемо, якщо курс не підійшов: письмова заява протягом 21 дня від старту.</p>
+        </div>
+        <div class="pay__foot">
+          <p>Оплата онлайн за інвойсом на e-mail: LiqPay або plata by mono.</p>
+          <p><strong>Вартість конкретного курсу назве консультант.</strong></p>
+          <div class="pay__actions">
+            <a class="btn btn--ink" href={TEL}><PhoneIcon /> Дізнатися вартість курсу</a>
+            <FutureLink>Усі умови оплати</FutureLink>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Чому Hillel -->
+  <section id="dovira" class="section" data-rec="R-010,R-011,R-015" aria-labelledby="h-dovira">
+    <div class="container split">
+      <div class="split__head">
+        <VerbHeading id="h-dovira" verb="Перевір" fact="школу, що вчить з 2012 року" />
+        <p class="split__note">Цифри і нагороди наведено за даними школи.</p>
+      </div>
+      <div class="split__body trust">
+        <div>
+          <h3 class="block-h">Від Одеси до онлайну</h3>
+          <ol class="timeline">
+            {TIMELINE.map((t) => <li><span class="timeline__when">{t.when}</span><span>{t.what}</span></li>)}
+          </ol>
+        </div>
+        <div class="trust__row">
+          <p class="trust__big"><span class="trust__num">майже 80&nbsp;000</span> <span>студентів пройшли навчання</span></p>
+          <div>
+            <h3 class="block-h">Відгуки</h3>
+            <dl class="reviews">
+              {REVIEWS.map((r) => <div><dt>{r.where}</dt><dd>{r.count}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+        <div>
+          <h3 class="block-h">Нагороди</h3>
+          <ul class="awards">
+            {AWARDS.map((a) => <li><span class="awards__when">{a.when}</span><span>{a.what}</span></li>)}
+          </ul>
+          <p class="muted awards__note">Школа входить до топ-3 IT-шкіл України за кількістю випускників за даними Асоціації IT Ukraine.</p>
+        </div>
+        <p class="inline-links"><FutureLink>Відгуки</FutureLink> <FutureLink>Нагороди</FutureLink> <FutureLink>Про школу</FutureLink></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Інші формати -->
+  <section id="formaty" class="band band--well" aria-labelledby="h-formaty">
+    <div class="container">
+      <VerbHeading id="h-formaty" verb="Обирай" fact="формат: один на один, командою або в подарунок" class="formaty__h" />
+      <ul class="formats">
+        <li class="formats__item">
+          <h3 class="formats__h">Індивідуальне навчання</h3>
+          <p>Заняття один на один з викладачем.</p>
+          <p class="inline-links"><a class="link" href={TEL}>Запитати телефоном</a> <FutureLink>Індивідуальне навчання</FutureLink></p>
+        </li>
+        <li class="formats__item">
+          <h3 class="formats__h">Навчання для команд</h3>
+          <p>Курси для власників бізнесу та співробітників.</p>
+          <p class="inline-links"><a class="link" href={MAILTO_TEAM}>Написати на {EMAIL}</a> <FutureLink>Для бізнесу</FutureLink></p>
+        </li>
+        <li class="formats__item">
+          <h3 class="formats__h">Подарунковий сертифікат</h3>
+          <p>Навчання в подарунок.</p>
+          <p class="inline-links"><a class="link" href={TEL}>Замовити по телефону</a> <FutureLink>Подарунковий сертифікат</FutureLink></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Контакти: ink band -->
+  <section id="kontakty" class="band band--ink contacts" aria-labelledby="h-kontakty">
+    <div class="container">
+      <h2 id="h-kontakty" class="contacts__h verb-h--motto" data-reveal>
+        <span class="contacts__motto">Вдосконалюйся!</span>
+        <span class="contacts__fact">Почни з дзвінка консультанту</span>
+      </h2>
+      <div class="contacts__grid">
+        <div class="contacts__call" data-rec="R-014">
+          <a class="contacts__phone" href={TEL}>{PHONE}</a>
+          <CallStatus tone="dark" hours />
+          <a class="btn btn--primary" href={TEL}><PhoneIcon /> Безкоштовна консультація</a>
+        </div>
+        <dl class="contacts__list">
+          <div><dt>E-mail</dt><dd><a class="link link--dark" href={MAILTO}>{EMAIL}</a></dd></div>
+          <div data-rec="R-012"><dt>Анонси безкоштовних подій</dt><dd><a class="link link--dark" href={TELEGRAM} target="_blank" rel="noopener">Telegram-канал</a></dd></div>
+          <div><dt>Адреса</dt><dd>Україна, 02072, м. Київ, вул. М. Гришка, 3-А</dd></div>
+          <div data-rec="S-R013"><dt>Соцмережі</dt><dd class="socials">{SOCIALS.map((s) => <a class="link link--dark" href={s.href} target="_blank" rel="noopener">{s.label}</a>)}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer slot="footer" class="ftr">
+    <div class="container ftr__in">
+      <a class="ftr__logo" href="#top" aria-label="Hillel IT school — на початок сторінки" data-rec="R-016,R-025"><Logo tone="dark" /></a>
+      <p class="ftr__legal">Комп'ютерна школа Hillel · ТОВ «Едмейк», ЄДРПОУ 44790295 · Юридична адреса: 65014, Одеська обл., м. Одеса, вул. Канатна, 22, другий поверх</p>
+      <ul class="ftr__links" data-rec="R-008">
+        <li><FutureLink>Договір оферти</FutureLink></li>
+        <li><FutureLink>Політика конфіденційності</FutureLink></li>
+        <li><FutureLink>Особистий кабінет</FutureLink></li>
+        <li><FutureLink>Блог</FutureLink></li>
+        <li><FutureLink>Партнерства</FutureLink></li>
+        <li><FutureLink>Перевірка сертифіката</FutureLink></li>
+        <li><FutureLink>Рус</FutureLink></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div slot="after" class="callbar" data-callbar data-rec="R-005">
+    <a class="btn btn--primary" href={TEL}><PhoneIcon /> Подзвонити</a>
+    <a class="btn btn--ghost callbar__ghost" href="#napriamy">Напрями</a>
+  </div>
+
+  <script slot="head" type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(ld)} />
+</Base>

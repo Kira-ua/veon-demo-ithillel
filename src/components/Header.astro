@@ -1,0 +1,51 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import CallStatus from "./CallStatus.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { NAV, PHONE, TEL } from "../data/site";
+---
+<header class="hdr" data-rec="R-008">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="Hillel IT school — на початок сторінки"><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__call">
+      <div class="hdr__phone">
+        <a class="hdr__num" href={TEL}>{PHONE}</a>
+        <CallStatus class="status--compact" />
+      </div>
+      <a class="btn btn--primary btn--sm hdr__cta" href={TEL}>Консультація</a>
+      <a class="hdr__icon" href={TEL} aria-label={`Подзвонити ${PHONE}`}><PhoneIcon size={22} /></a>
+
+      <details class="mnav" data-mnav>
+        <summary class="mnav__toggle" aria-label="Меню">
+          <span class="mnav__bars" aria-hidden="true"></span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Розділи сторінки (мобільне меню)">
+            <ul class="mnav__list">
+              {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <a class="btn btn--primary btn--block" href={TEL}><PhoneIcon /> Подзвонити</a>
+          <p class="mnav__num"><a href={TEL}>{PHONE}</a></p>
+          <CallStatus hours />
+          <p class="mnav__more-title">Ще</p>
+          <ul class="mnav__more">
+            <li><FutureLink>Про школу</FutureLink></li>
+            <li><FutureLink>Викладачі</FutureLink></li>
+            <li><FutureLink>Відгуки</FutureLink></li>
+            <li><FutureLink>Особистий кабінет</FutureLink></li>
+            <li><FutureLink>Рус</FutureLink></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

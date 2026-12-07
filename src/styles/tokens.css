@@ -1,0 +1,95 @@
+/* Hallmark · shape: type-led index with sticky verb column and full-bleed bands · genre: modern-minimal · theme: custom · job: book · idea: "Hillel говорить наказовим способом: сторінка — ланцюжок дієслів від «Обери» до «Вдосконалюйся!», кожне з фактом школи" · vibe: "practical, imperative, bright green, type-led"
+ * paper: #F2F5EF · accent: #5BD21E (field) · display: Sofia Sans Condensed · body: Onest · hero: type-only H1 left, call console right, directions index peeking at the fold · nav: logo, 6 anchors, live phone status, consult button · footer: single ink band with legal line and one row of links · imagery: none · signature: sticky imperative verbs + live call status
+ * axes: light/grotesk-condensed/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, no client photos of online lessons — the page is carried by type, one green field and checkable facts */
+/* Hallmark · waive 59 · directions index starts 104px under the hero · concept puts the first Напрями rows at the fold so the catalogue is seen without scrolling */
+/* Hallmark · waive 71 · index rows are h3 inside 56px accordion buttons · each row heading such as QA or Defence tech lives inside its own accordion button and ruled lines separate the rows */
+/* Hallmark · waive 39b · button.dirs__btn is a whole index row with a 40px direction name · the row is the tap target of the Напрями accordion, not a marketing button */
+/* Hallmark · dismissed 49 · the long label is a whole Напрями index row: number, name and course line inside one accordion button, as the concept asks */
+/* Hallmark · dismissed 54 · VerbHeading renders an h2 with class verb-h, so the section is labelled by a real heading */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Colour roles (concept §5, «Дизайн-система для FULL») */
+  --paper: #F2F5EF;
+  --well: #E3EADF;
+  --ink: #0E1E15;
+  --muted: #46574C;
+  --rule: #C3CEBE;
+  --green: #5BD21E;
+  --green-hover: #4FBE16;
+  --link: #22701A;
+  --on-ink: #ECF2E8;
+  --on-ink-muted: #A9B8AE;
+  /* Logo colours — used only inside the client's logo */
+  --logo-blue: #3462AB;
+  --logo-yellow: #FFD600;
+  --logo-sky: #00AEEF;
+
+  /* Base aliases used by the studio base (global.css) */
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-accent: var(--link);
+
+  /* Type */
+  --font-display: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --fs-h1: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);       /* 44 → 104 */
+  --fs-verb: clamp(3rem, 2.06rem + 3.85vw, 5.5rem);      /* 48 → 88 */
+  --fs-section: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); /* 36 → 60 */
+  --fs-title: clamp(1.75rem, 1.47rem + 1.15vw, 2.5rem);  /* 28 → 40 */
+  --fs-lead: clamp(1.25rem, 1.1rem + 0.38vw, 1.5rem);    /* 20 → 24 */
+  --fs-text: clamp(1rem, 0.93rem + 0.2vw, 1.125rem);     /* 16 → 18 */
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --fs-numeral: clamp(8.5rem, 5.2rem + 10vw, 13.75rem);  /* «20» */
+  --fs-phone: clamp(2rem, 0.9rem + 5vw, 4.5rem);
+  --fs-motto: clamp(2.5rem, 1rem + 7vw, 7rem);
+  --w-text: 400;
+  --w-strong: 600;
+  --w-display: 800;
+
+  /* Space: 4/8 scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+  --s-8: 96px;
+  --s-9: 144px;
+  --gutter: 16px;
+  --space: clamp(20px, 5vw, 120px);
+  --container: 1360px;
+  --section-gap: var(--s-8);
+  --section-gap-band: var(--s-7);
+
+  /* Shape and layers */
+  --radius: 4px;
+  --hair: 1px;
+  --header-h: 56px;
+  --bar-h: 64px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-panel: 240ms;
+  --dur-verb: 700ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --section-gap: var(--s-9);
+    --section-gap-band: var(--s-8);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --header-h: 72px;
+  }
+}

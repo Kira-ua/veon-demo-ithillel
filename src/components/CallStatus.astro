@@ -1,0 +1,10 @@
+---
+// Live call status next to every phone number (R-014): hours from W-F021, refined by site.ts using Kyiv time.
+interface Props { tone?: "light" | "dark"; hours?: boolean; class?: string; }
+const { tone = "light", hours = false, class: cls } = Astro.props;
+---
+<p class:list={["status", `status--${tone}`, cls]} data-status data-rec="R-014">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__text" data-status-text>Щодня з 10:00</span>
+  {hours && <span class="status__hours">будні 10:00–21:00 · вихідні 10:00–19:00</span>}
+</p>
