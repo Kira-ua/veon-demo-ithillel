@@ -34,7 +34,7 @@ const fontFaces = `
     <meta property="og:locale" content="uk_UA" />
     <meta name="theme-color" content="#F2F5EF" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/"}favicon.svg`} type="image/svg+xml" />
     <link rel="preload" href={sofiaCyr} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFaces}></style>
     <slot name="head" />
